@@ -7,6 +7,8 @@ import ActivityCard from '@/components/ActivityCard';
 import LessonCard from '@/components/LessonCard';
 import ChatMessage from '@/components/ChatMessage';
 import StudentItem from '@/components/StudentItem';
+import ConversationList from '@/components/ConversationList';
+import ConversationView from '@/components/ConversationView';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -14,12 +16,35 @@ import { Input } from '@/components/ui/input';
 import { Send, Plus } from 'lucide-react';
 import { classData, activities, lessons, chatMessages as initialMessages, students } from '@/data/classData';
 
+interface ConversationMessage {
+  id: string;
+  senderId: string;
+  senderName: string;
+  text: string;
+  timestamp: string;
+  isCurrentUser: boolean;
+}
+
+interface Conversation {
+  id: string;
+  personId: string;
+  personName: string;
+  personAvatar: string;
+  personColor: string;
+  messages: ConversationMessage[];
+  lastMessage: string;
+  lastMessageTime: string;
+  unreadCount: number;
+}
+
 export default function ClassPage() {
   const [, params] = useRoute('/class/:id');
   const [activeTab, setActiveTab] = useState('mural');
   const [messages, setMessages] = useState(initialMessages);
   const [newMessage, setNewMessage] = useState('');
   const [selectedLesson, setSelectedLesson] = useState<typeof lessons[0] | null>(null);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
 
   const handleSendMessage = () => {
     if (!newMessage.trim()) return;
@@ -36,6 +61,61 @@ export default function ClassPage() {
     setNewMessage('');
     console.log('Message sent:', message);
   };
+
+  const handleStartChat = (student: typeof students[0]) => {
+    const existingConversation = conversations.find(c => c.personId === student.id);
+    
+    if (existingConversation) {
+      setSelectedConversationId(existingConversation.id);
+      setActiveTab('mensagens');
+      return;
+    }
+
+    const newConversation: Conversation = {
+      id: `conv-${Date.now()}`,
+      personId: student.id,
+      personName: student.name,
+      personAvatar: student.avatar,
+      personColor: student.color,
+      messages: [],
+      lastMessage: 'Sem mensagens',
+      lastMessageTime: 'Agora',
+      unreadCount: 0
+    };
+
+    setConversations([...conversations, newConversation]);
+    setSelectedConversationId(newConversation.id);
+    setActiveTab('mensagens');
+  };
+
+  const handleSendConversationMessage = (text: string) => {
+    if (!selectedConversationId) return;
+
+    const updatedConversations = conversations.map(conv => {
+      if (conv.id === selectedConversationId) {
+        const newMsg: ConversationMessage = {
+          id: `msg-${Date.now()}`,
+          senderId: 'current-user',
+          senderName: 'Você',
+          text,
+          timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          isCurrentUser: true
+        };
+
+        return {
+          ...conv,
+          messages: [...conv.messages, newMsg],
+          lastMessage: text,
+          lastMessageTime: newMsg.timestamp
+        };
+      }
+      return conv;
+    });
+
+    setConversations(updatedConversations);
+  };
+
+  const selectedConversation = conversations.find(c => c.id === selectedConversationId);
 
   return (
     <div className="min-h-screen bg-[#F1F3F4]">
@@ -73,6 +153,13 @@ export default function ClassPage() {
                   className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
                 >
                   Aulas
+                </TabsTrigger>
+                <TabsTrigger
+                  value="mensagens"
+                  data-testid="tab-mensagens"
+                  className="data-[state=active]:border-b-4 data-[state=active]:border-[#1967D2] data-[state=active]:text-[#1967D2] rounded-none bg-transparent px-6 py-3 text-sm font-medium text-[#5F6368] uppercase tracking-wide"
+                >
+                  Mensagens
                 </TabsTrigger>
                 <TabsTrigger
                   value="pessoas"
@@ -134,13 +221,55 @@ export default function ClassPage() {
                 </div>
               </TabsContent>
 
+              <TabsContent value="mensagens" className="mt-0">
+                <div className="max-w-6xl mx-auto py-8">
+                  <div className="grid grid-cols-3 gap-6 h-[600px]">
+                    <div className="col-span-1 bg-white rounded-lg border border-[#DADCE0] overflow-hidden">
+                      <div className="p-4 border-b border-[#DADCE0]">
+                        <h2 className="text-lg font-medium text-[#202124]">Conversas</h2>
+                      </div>
+                      <div className="overflow-y-auto h-[calc(100%-60px)] p-2">
+                        <ConversationList
+                          conversations={conversations}
+                          onSelectConversation={setSelectedConversationId}
+                          selectedConversationId={selectedConversationId || undefined}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="col-span-2">
+                      {selectedConversation ? (
+                        <ConversationView
+                          personName={selectedConversation.personName}
+                          personAvatar={selectedConversation.personAvatar}
+                          personColor={selectedConversation.personColor}
+                          messages={selectedConversation.messages}
+                          onSendMessage={handleSendConversationMessage}
+                        />
+                      ) : (
+                        <div className="bg-white rounded-lg border border-[#DADCE0] h-full flex items-center justify-center">
+                          <p className="text-[#5F6368] text-sm">
+                            Selecione uma conversa ou inicie uma nova na aba "Pessoas"
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </TabsContent>
+
               <TabsContent value="pessoas" className="mt-0">
                 <div className="max-w-3xl mx-auto py-8">
                   <div className="mb-8">
                     <h2 className="text-lg font-medium text-[#1967D2] mb-4">Professores</h2>
                     <div className="space-y-2">
                       {students.slice(0, 2).map((student) => (
-                        <StudentItem key={student.id} {...student} isTeacher />
+                        <StudentItem
+                          key={student.id}
+                          {...student}
+                          isTeacher
+                          onStartChat={() => handleStartChat(student)}
+                        />
                       ))}
                     </div>
                   </div>
@@ -152,7 +281,11 @@ export default function ClassPage() {
                     </div>
                     <div className="space-y-2">
                       {students.slice(2).map((student) => (
-                        <StudentItem key={student.id} {...student} />
+                        <StudentItem
+                          key={student.id}
+                          {...student}
+                          onStartChat={() => handleStartChat(student)}
+                        />
                       ))}
                     </div>
                   </div>
