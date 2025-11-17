@@ -1,0 +1,170 @@
+Crie um aplicativo web idêntico visualmente ao Google Classroom (versão aluno), porém usando dados estáticos e apenas funcionalidades simuladas, já que o objetivo é somente apresentar as melhorias de UX em sala de aula.
+
+O app deve ser feito com:
+
+• React + Vite
+• TailwindCSS
+• React Router
+• Nenhum backend real. Use JSON local ou estado interno para simular dados.
+• Não é necessário login/autenticação. O app já inicia direto como se o aluno estivesse logado.
+
+👤 Fluxo do Usuário (deve iniciar assim)
+
+Quando o app abrir, ele deve carregar diretamente:
+
+Dashboard do aluno, mostrando:
+
+A matéria “Matemática Básica” já adicionada.
+
+Atalhos para:
+
+Aulas
+
+Atividades
+
+Chat
+
+Notas
+
+Tudo deve ser acessível sem precisar de login.
+
+📌 DADOS FIXOS (JSON LOCAL)
+
+Crie um arquivo /src/data/classData.js com os seguintes dados:
+
+Turma
+id: "matematica-basica"
+nome: "Matemática Básica"
+professor: "Prof. Demo"
+
+Aulas (para nova aba “Aulas”)
+
+Aula 1: Introdução aos números, com um texto explicativo
+
+Aula 2: Operações básicas, com um PDF fictício
+
+Aula 3: Exercícios básicos, com uma imagem ou texto
+
+Atividades
+
+Atividade 1 (já corrigida)
+
+nome: "Quiz Inicial"
+
+status: "corrigido"
+
+nota: 8.5
+
+max: 10
+
+descrição: texto curto
+
+Atividade 2 (pendente)
+
+nome: "Trabalho 1"
+
+status: "pendente"
+
+nota: null
+
+Chat
+
+Simplesmente um array de mensagens:
+
+[
+ { autor: "Professor", texto: "Bem-vindos à turma!" },
+ { autor: "Aluno", texto: "Obrigado, professor!" },
+ { autor: "Professor", texto: "Qualquer dúvida podem mandar mensagem." }
+]
+
+
+O envio de mensagem deve apenas adicionar ao array atual em memória.
+
+🧩 Estrutura de Telas Obrigatória
+1. Dashboard (/)
+
+• Mostrar nome do aluno (fixo)
+• Mostrar card da matéria Matemática Básica
+• Mostrar 2 atividades diretamente (com badges de nota em verde)
+• Mostrar botão para Chat
+• Mostrar botão para Aulas
+
+2. Tela da Matéria (/class/matematica-basica)
+
+Com 3 abas claramente separadas:
+
+Aba 1 – Aulas
+
+• Listagem limpa
+• Cada aula abre em uma tela com o conteúdo
+
+Aba 2 – Atividades
+
+Exibição da nota diretamente na listagem, por exemplo:
+
+✔ Quiz Inicial — Nota: 8.5 / 10
+⏳ Trabalho 1 — Aguardando correção
+
+Aba 3 – Chat
+
+• Estilo simples, parecido com WhatsApp/Telegram
+• Mensagens vêm do array local
+• Campo de texto + botão enviar
+• Mensagens enviadas não precisam persistir após atualização (tudo é simulado)
+
+4. Tela de Notas (/notas)
+
+• Mostrar gráfico simples (pode ser barra estática, sem lib externa)
+• Ou apenas listagem com nota final simulada
+
+🎨 Visual
+
+O app deve seguir fielmente o visual do Google Classroom:
+
+• Layout limpo
+• Cantos arredondados
+• Cards de matéria
+• Cabeçalho colorido
+• Tipografia semelhante usando fontes do Google Fonts (Roboto)
+
+✨ Funcionalidades que devem parecer reais (mas serão simuladas)
+
+✔ Alternância das abas
+✔ Chat funcionando em memória
+✔ Notas aparecendo nas atividades
+✔ Aulas separadas das atividades (melhoria do aluno)
+
+🏁 Objetivo Geral do Projeto
+
+O código deve permitir:
+
+• Demonstrar as falhas identificadas no Classroom original
+• Mostrar as soluções propostas
+• Facilitar a apresentação com telas que funcionam de verdade
+• NÃO precisa autenticação
+• NÃO precisa backend
+• NÃO precisa armazenamento em nuvem
+
+📦 Estrutura sugerida
+src/
+  components/
+  pages/
+  data/classData.js
+  App.jsx
+  main.jsx
+
+📑 Ao final, gere:
+
+Todo o código do projeto Vite
+
+Estrutura completa
+
+Telas integradas
+
+Navegação funcionando
+
+Dados estáticos carregados
+
+Chat funcional em memória
+
+Layout idêntico ao Classroom com as melhorias aplicadas
