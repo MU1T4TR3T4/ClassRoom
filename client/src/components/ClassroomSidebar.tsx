@@ -22,31 +22,29 @@ export default function ClassroomSidebar() {
           
           return (
             <div key={item.path}>
-              <Link href={item.path}>
-                <a
-                  data-testid={`link-${item.label.toLowerCase().replace(/\s/g, '-')}`}
-                  className={`flex items-center gap-3 px-6 py-3 text-sm hover-elevate transition-colors ${
-                    isActive 
-                      ? 'bg-[#E8F0FE] text-[#1967D2] border-r-4 border-[#1967D2]' 
-                      : 'text-[#5F6368]'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium">{item.label}</span>
-                </a>
+              <Link 
+                href={item.path}
+                data-testid={`link-${item.label.toLowerCase().replace(/\s/g, '-')}`}
+                className={`flex items-center gap-3 px-6 py-3 text-sm hover-elevate transition-colors ${
+                  isActive 
+                    ? 'bg-[#E8F0FE] text-[#1967D2] border-r-4 border-[#1967D2]' 
+                    : 'text-[#5F6368]'
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+                <span className="font-medium">{item.label}</span>
               </Link>
               {item.expandable && isActive && (
                 <div className="ml-6 mt-1">
-                  <Link href="/class/matematica-basica">
-                    <a
-                      data-testid="link-matematica-basica"
-                      className="flex items-center gap-3 px-6 py-2 text-sm text-[#202124] hover-elevate rounded-r-full"
-                    >
-                      <div className="w-6 h-6 rounded-full bg-[#1967D2] flex items-center justify-center text-white text-xs font-medium">
-                        M
-                      </div>
-                      <span>Matemática Básica</span>
-                    </a>
+                  <Link 
+                    href="/class/matematica-basica"
+                    data-testid="link-matematica-basica"
+                    className="flex items-center gap-3 px-6 py-2 text-sm text-[#202124] hover-elevate rounded-r-full"
+                  >
+                    <div className="w-6 h-6 rounded-full bg-[#1967D2] flex items-center justify-center text-white text-xs font-medium">
+                      M
+                    </div>
+                    <span>Matemática Básica</span>
                   </Link>
                 </div>
               )}

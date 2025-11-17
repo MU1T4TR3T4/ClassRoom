@@ -10,42 +10,40 @@ interface ClassCardProps {
 
 export default function ClassCard({ id, name, teacher, color }: ClassCardProps) {
   return (
-    <Link href={`/class/${id}`}>
-      <a data-testid={`card-class-${id}`}>
-        <div className="bg-white rounded-lg border border-[#DADCE0] overflow-hidden hover:shadow-md transition-shadow">
-          <div 
-            className="h-24 relative flex items-end p-4"
-            style={{ backgroundColor: color }}
+    <Link href={`/class/${id}`} data-testid={`card-class-${id}`}>
+      <div className="bg-white rounded-lg border border-[#DADCE0] overflow-hidden hover:shadow-md transition-shadow">
+        <div 
+          className="h-24 relative flex items-end p-4"
+          style={{ backgroundColor: color }}
+        >
+          <h3 className="text-white text-xl font-medium">{name}</h3>
+          <button
+            data-testid={`button-options-${id}`}
+            className="absolute top-2 right-2 p-2 hover-elevate rounded-full text-white"
+            onClick={(e) => {
+              e.preventDefault();
+              console.log('Options clicked');
+            }}
           >
-            <h3 className="text-white text-xl font-medium">{name}</h3>
+            <MoreVertical className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="p-4">
+          <p className="text-[#5F6368] text-sm mb-4">{teacher}</p>
+          <div className="flex justify-end">
             <button
-              data-testid={`button-options-${id}`}
-              className="absolute top-2 right-2 p-2 hover-elevate rounded-full text-white"
+              data-testid={`button-folder-${id}`}
+              className="p-2 hover-elevate rounded-full"
               onClick={(e) => {
                 e.preventDefault();
-                console.log('Options clicked');
+                console.log('Folder clicked');
               }}
             >
-              <MoreVertical className="w-5 h-5" />
+              <Folder className="w-5 h-5 text-[#5F6368]" />
             </button>
           </div>
-          <div className="p-4">
-            <p className="text-[#5F6368] text-sm mb-4">{teacher}</p>
-            <div className="flex justify-end">
-              <button
-                data-testid={`button-folder-${id}`}
-                className="p-2 hover-elevate rounded-full"
-                onClick={(e) => {
-                  e.preventDefault();
-                  console.log('Folder clicked');
-                }}
-              >
-                <Folder className="w-5 h-5 text-[#5F6368]" />
-              </button>
-            </div>
-          </div>
         </div>
-      </a>
+      </div>
     </Link>
   );
 }
